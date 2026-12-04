@@ -11,6 +11,12 @@ import { join } from 'node:path';
 const MAX_BYTES = 1048576; // 1 MiB, the gate's cap for the picture
 
 const picture = readFileSync(new URL('./entry.png', import.meta.url));
+const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+const isPng = PNG_MAGIC.every((b, i) => picture[i] === b);
+if (!isPng) {
+  console.error('entry.png is not a PNG (bad magic bytes)');
+  process.exit(1);
+}
 if (picture.length > MAX_BYTES) {
   console.error(`entry.png is ${picture.length} bytes, over the ${MAX_BYTES}-byte cap`);
   process.exit(1);
