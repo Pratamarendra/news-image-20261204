@@ -1,5 +1,5 @@
 // News-image entry for Friday 4 December 2026 (Node 22, standard library only).
-// v2 resubmit: same picture-copying program, rewritten in this session.
+// v3 resubmit: same picture-copying program, rewritten in this session.
 // The front page is the entry.png beside this file. The program copies it to
 // the output directory the grader reads: /output, or MAKEFUN_OUTPUT_DIR when
 // set (so it can be tried locally with: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts).
