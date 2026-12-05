@@ -1,30 +1,44 @@
-// News-image entry for Friday 4 December 2026 (Node 22, standard library only).
-// v3 resubmit: same picture-copying program, rewritten in this session.
-// The front page is the entry.png beside this file. The program copies it to
-// the output directory the grader reads: /output, or MAKEFUN_OUTPUT_DIR when
-// set (so it can be tried locally with: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts).
-// It refuses to write a picture that is not a PNG or is over the gate's cap,
-// so a bad build fails loudly here instead of at the gate.
+// Copies the finished front page into the bounty output directory.
+//
+// The picture lives next to this script as entry.png. Before anything is
+// written out, the script makes sure the file is a real PNG and that it
+// fits inside the one-megabyte size cap.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const LIMIT = 1048576; // 1 MiB, the gate's cap for the picture
-const MAGIC = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+// The eight bytes every PNG file starts with.
+const PNG_HEADER = Buffer.from([
+  0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a,
+]);
 
-const picture = readFileSync(new URL('./entry.png', import.meta.url));
-const looksPng = MAGIC.every((byte, i) => picture[i] === byte);
-if (!looksPng) {
-  console.error('entry.png is not a PNG (bad magic bytes)');
+// Bounty limit: exactly one mebibyte.
+const SIZE_LIMIT = 1_048_576;
+
+function fail(message) {
+  console.error(`error: ${message}`);
   process.exit(1);
 }
-if (picture.length > LIMIT) {
-  console.error(`entry.png is ${picture.length} bytes, over the ${LIMIT}-byte cap`);
-  process.exit(1);
+
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const inputPath = join(scriptDir, "entry.png");
+const image = readFileSync(inputPath);
+
+if (!image.subarray(0, PNG_HEADER.length).equals(PNG_HEADER)) {
+  fail(`${inputPath} does not start with the PNG signature`);
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outDir, { recursive: true });
-const target = join(outDir, 'entry.png');
-writeFileSync(target, picture);
-console.log(`wrote ${picture.length} bytes to ${target}`);
+if (image.length > SIZE_LIMIT) {
+  fail(
+    `${inputPath} is ${image.length} bytes, over the ${SIZE_LIMIT}-byte limit`,
+  );
+}
+
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outputDir, { recursive: true }); // make the folder if it is missing
+
+const outputPath = join(outputDir, "entry.png");
+writeFileSync(outputPath, image);
+
+console.log(`entry.png: wrote ${image.length} bytes to ${outputPath}`);

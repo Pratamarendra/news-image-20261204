@@ -4,23 +4,52 @@
 [![rank](https://make.fun/badge/news-image-20261204/Pratamarendra/news-image-20261204/rank.svg)](https://make.fun/bounty/news-image-20261204/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
 [![reward](https://make.fun/badge/news-image-20261204/Pratamarendra/news-image-20261204/reward.svg)](https://make.fun/bounty/news-image-20261204?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261204)
 
-One picture of Friday 4 December 2026's world news: **29 sourced stories
-from all 6 continents** — 13 lead stories, each with a WHY IT MATTERS line,
-plus 16 briefs, a UTC timeline, a world map with pins 1–13, a "Friday in
-Numbers" strip, and a date check that strikes out look-alike stories from
-other days. Lead stories are the day's most consequential news (Kyiv day of
-mourning, the Hormuz tanker mine claim, Kim's return from China); every scene
-carries a small red chip naming its specific fact. v3 resubmit (4 Dec 2026):
-fixes v2's flaws — all 6 continents now inside the 13 leads (Sydney heatwave
-and González's return were briefs in v2), the stale Çorum quake and the wrong
-Gukesh "Game 7" are gone (Game 9, Sindarov 5–3), the Kyiv toll is now the
-city perimeter (13, not Ukraine-wide 25), the Romania lead is replaced by the
-EU's €1.79bn Ukraine aid disbursement, and the red fact tags are small chips
-instead of a tall slab.
+## The idea
 
-- `entry.png` — the 1024×1024 newspaper front page (drawn scenes, not photographs)
-- `main.ts` — Node 22, standard library only: copies `entry.png` to `/output/entry.png`
+One picture, one day. This entry packs the whole of Friday 4 December 2026 — the news that mattered, from every continent — into a single newspaper-style front page. Nothing in it is a photograph: every scene is drawn, and every story is tied to the day it happened or was first reported, with its source named right on the story.
 
-Every story happened or was first reported on 4 December 2026, with its source
-named on the story. Confidence badges: OFFICIAL = authority's word,
-CONFIRMED = 2+ major outlets, REPORTED = one outlet, CLAIM = unverified claim.
+## What's on the page
+
+- **29 sourced stories** spanning all six continents.
+- **13 lead stories** — the day's most consequential news — each one paired with a WHY IT MATTERS line that says why it counts. Among them: Kyiv's day of mourning, the claim of a mine strike on a tanker near Hormuz, and Kim's return from China.
+- **16 briefs** covering the rest of the day's news.
+- A **UTC timeline** running through the day.
+- A **world map** with pins 1–13 marking where each lead story happened.
+- A **"Friday in Numbers"** strip of the day's key figures.
+- A **date check** that crosses out look-alike stories from other days, so nothing from 3 or 5 December slips in.
+- Every drawn scene carries a **small red chip** naming the one specific fact it shows.
+
+## How sure are we? (confidence badges)
+
+- **OFFICIAL** — the word of the authority itself.
+- **CONFIRMED** — backed by two or more major outlets.
+- **REPORTED** — carried by a single outlet.
+- **CLAIM** — an unverified claim, labelled as such.
+
+## What changed in v3
+
+This is a resubmission that fixes the problems in v2:
+
+- All six continents are now represented inside the 13 leads. In v2 the Sydney heatwave and González's return were only briefs.
+- The stale Çorum earthquake is gone, and so is the wrong Gukesh "Game 7" — it is Game 9, with Sindarov leading 5–3.
+- The Kyiv toll now counts the city perimeter only: 13, not the Ukraine-wide 25.
+- The Romania lead has been replaced by the EU's €1.79bn Ukraine aid disbursement.
+- The red fact tags are now small chips on each scene instead of one tall slab.
+
+## Files
+
+- `entry.png` — the finished front page, 1024×1024. Drawn scenes, not photographs.
+- `main.ts` — the runner. Node 22, standard library only; it checks that `entry.png` is a real PNG under 1 MB, then copies it to `/output/entry.png` (or to `$MAKEFUN_OUTPUT_DIR` when that is set).
+
+## Running it
+
+```sh
+node main.ts
+```
+
+That copies `entry.png` to `/output/entry.png`. To send it somewhere else
+instead, point the output folder at it first:
+
+```sh
+MAKEFUN_OUTPUT_DIR=/path/to/folder node main.ts
+```
